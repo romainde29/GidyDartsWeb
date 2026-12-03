@@ -128,3 +128,42 @@ h1, h2, p { margin: 0; }
     #pageBlackjack { overflow-y: auto; }
     #contenuJeu { flex: 1 0 auto; }
 }
+
+/* Hauteur visible et protection des barres système. */
+:root {
+    --hauteur-visible: 100dvh;
+    --marge-systeme-haut: 0px;
+    --marge-systeme-bas: 0px;
+}
+@media (display-mode: standalone), (display-mode: fullscreen) {
+    :root {
+        --marge-systeme-haut: 24px;
+        --marge-systeme-bas: 48px;
+    }
+}
+#pageBlackjack {
+    height: var(--hauteur-visible, 100vh);
+    max-height: 100%;
+    padding-top: calc(10px + max(env(safe-area-inset-top, 0px), var(--marge-systeme-haut)));
+    padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--marge-systeme-bas)));
+    overflow: hidden;
+}
+#contenuJeu { min-height: 0; }
+#zoneScoresJoueurs { overscroll-behavior: contain; }
+@media (orientation: portrait) {
+    #partieScores { flex: 1 1 72px; min-height: 72px; }
+    #partieSaisie { flex: 0 1 auto; min-height: 0; }
+    #gridScores { height: clamp(100px, calc(var(--hauteur-visible) * 0.35), 260px); flex: 0 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+    #gridScores button { height: auto; min-height: 0; }
+    #actionsJeu { flex-shrink: 0; }
+}
+@media (orientation: landscape) {
+    #pageBlackjack {
+        padding-top: calc(4px + max(env(safe-area-inset-top, 0px), var(--marge-systeme-haut)));
+        padding-bottom: calc(4px + max(env(safe-area-inset-bottom, 0px), var(--marge-systeme-bas)));
+    }
+}
+@media (orientation: portrait) and (max-height: 420px) {
+    #pageBlackjack { overflow-y: auto; }
+    #contenuJeu { flex: 1 0 auto; }
+}
