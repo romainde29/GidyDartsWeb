@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "gidydarts-v3";
+const CACHE_NAME = "gidydarts-v4";
 
 const FICHIERS = [
     "./",
@@ -27,17 +27,15 @@ const FICHIERS = [
     "./images/apple-touch-icon.png"
 ];
 
-// Installation et mise en cache des fichiers
-
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(FICHIERS))
+            .then(cache => cache.addAll(FICHIERS.map(
+                fichier => new Request(fichier, { cache: "reload" })
+            )))
             .then(() => self.skipWaiting())
     );
 });
-
-// Suppression des anciennes versions du cache
 
 self.addEventListener("activate", event => {
     event.waitUntil(
@@ -53,8 +51,6 @@ self.addEventListener("activate", event => {
             .then(() => self.clients.claim())
     );
 });
-
-// Chargement des fichiers, avec ou sans Internet
 
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") {

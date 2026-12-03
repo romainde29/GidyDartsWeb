@@ -490,3 +490,48 @@ dialog::backdrop {
     #btnEnregistrerProfil, #btnFermerProfils { height: 36px; }
     #listeProfils { min-height: 32px; }
 }
+
+/* Hauteur visible et protection des commandes contre les barres système. */
+:root {
+    --hauteur-visible: 100dvh;
+    --marge-systeme-bas: 0px;
+    --marge-systeme-haut: 0px;
+}
+@media (display-mode: standalone), (display-mode: fullscreen) {
+    :root {
+        --marge-systeme-bas: 48px;
+        --marge-systeme-haut: 24px;
+    }
+}
+html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+#pageSelection {
+    height: var(--hauteur-visible, 100vh);
+    max-height: 100%;
+    padding-top: calc(8px + max(env(safe-area-inset-top, 0px), var(--marge-systeme-haut)));
+    padding-bottom: calc(8px + max(env(safe-area-inset-bottom, 0px), var(--marge-systeme-bas)));
+    overflow: hidden;
+}
+#configuration {
+    min-height: 0;
+    overflow-y: auto;
+}
+#zoneListeJoueurs {
+    min-height: 48px;
+    overscroll-behavior: contain;
+}
+#dialogProfils {
+    height: min(78dvh, calc(var(--hauteur-visible) - 24px - var(--marge-systeme-bas) - var(--marge-systeme-haut)));
+}
+#messageToast {
+    bottom: calc(32px + max(env(safe-area-inset-bottom, 0px), var(--marge-systeme-bas)));
+}
+@media (orientation: landscape) {
+    #pageSelection {
+        padding-top: calc(4px + max(env(safe-area-inset-top, 0px), var(--marge-systeme-haut)));
+        padding-bottom: calc(4px + max(env(safe-area-inset-bottom, 0px), var(--marge-systeme-bas)));
+    }
+    #zoneListeJoueurs { min-height: 0; }
+}
