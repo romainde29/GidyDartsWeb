@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "gidydarts-v2";
+const CACHE_NAME = "gidydarts-v3";
 
 const FICHIERS = [
     "./",
