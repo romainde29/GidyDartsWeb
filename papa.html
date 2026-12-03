@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
+    <title>Gidy Darts - Fait mieux que papa</title>
+
+    <link rel="stylesheet" href="blackjack.css">
+
+    <style>
+        .entete h1 {
+            font-size: 20px;
+        }
+
+        #txtTour {
+            width: 65px;
+            font-size: 15px;
+        }
+
+        #txtReference {
+            flex-shrink: 0;
+            margin-top: 3px;
+            text-align: center;
+            color: #F5C542;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #titreScores {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        .lignePapa {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 9px 12px;
+            margin-bottom: 5px;
+            border: none;
+            border-radius: 10px;
+            background: #24201D;
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .lignePapa.actuel {
+            background: #B51F16;
+        }
+
+        .lignePapa.elimine {
+            background: #353535;
+            color: #CCCCCC;
+        }
+
+        .lignePapa:disabled {
+            opacity: 1;
+        }
+
+        .nomPapa {
+            flex: 1;
+            min-width: 0;
+            font-size: 16px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .scorePapa {
+            flex-shrink: 0;
+            margin-left: 8px;
+            font-size: 14px;
+            color: #F5C542;
+        }
+
+        .lignePapa.elimine .scorePapa {
+            color: #CCCCCC;
+        }
+
+        #messageVainqueur {
+            color: #FFFFFF;
+            font-size: 17px;
+            text-align: center;
+            padding: 16px 0 20px;
+            margin: 0;
+        }
+
+        #dialogVainqueur .actionsQuitter button {
+            flex: 1;
+            height: 50px;
+        }
+
+        @media (orientation: landscape) {
+            .entete h1 {
+                font-size: 16px;
+            }
+
+            #txtTour {
+                width: 70px;
+                font-size: 12px;
+            }
+
+            #txtReference {
+                height: 22px;
+                line-height: 22px;
+                margin-top: 0;
+                font-size: 13px;
+            }
+
+            #titreScores {
+                height: 18px;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main id="pageBlackjack">
+
+        <header class="entete">
+
+            <button id="btnRetourJeu"
+                    aria-label="Quitter la partie">
+                <img src="images/exit_game.png" alt="">
+            </button>
+
+            <h1>FAIT MIEUX QUE PAPA</h1>
+
+            <span id="txtTour">Tour 1</span>
+
+        </header>
+
+        <div id="txtReference">
+            PREMIÈRE RÉFÉRENCE À FIXER
+        </div>
+
+        <div id="contenuJeu">
+
+            <section id="partieScores">
+
+                <h2 id="titreScores">
+                    SCORES DES JOUEURS
+                </h2>
+
+                <div id="zoneScoresJoueurs">
+                    <div id="layoutScoresJoueurs"></div>
+                </div>
+
+            </section>
+
+            <section id="partieSaisie">
+
+                <div id="panneauJoueurActuel">
+
+                    <div id="txtJoueurActuel">
+                        SÉLECTIONNEZ UN JOUEUR
+                    </div>
+
+                    <div id="txtScoreActuel">
+                        0 pts
+                    </div>
+
+                    <div id="txtFlechettes">
+                        Touchez le nom d’un joueur
+                    </div>
+
+                </div>
+
+                <div id="multiplicateurs">
+
+                    <button id="btnSimple"
+                            class="boutonMultiplicateur actif"
+                            disabled>
+                        SIMPLE
+                    </button>
+
+                    <button id="btnDouble"
+                            class="boutonMultiplicateur"
+                            disabled>
+                        DOUBLE
+                    </button>
+
+                    <button id="btnTriple"
+                            class="boutonMultiplicateur"
+                            disabled>
+                        TRIPLE
+                    </button>
+
+                </div>
+
+                <div id="gridScores"></div>
+
+                <div id="actionsJeu">
+
+                    <button id="btnAnnuler" disabled>
+                        ANNULER
+                    </button>
+
+                    <button id="btnValider" disabled>
+                        VALIDER
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Confirmation de sortie -->
+
+    <dialog id="dialogQuitter" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2>QUITTER LA PARTIE ?</h2>
+
+            <p class="messageQuitter">
+                La partie en cours sera perdue.
+            </p>
+
+            <div class="actionsQuitter">
+
+                <button id="btnRester"
+                        class="boutonGris">
+                    RESTER
+                </button>
+
+                <button id="btnQuitter"
+                        class="boutonRouge">
+                    QUITTER
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- Affichage du vainqueur -->
+
+    <dialog id="dialogVainqueur" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2>VAINQUEUR</h2>
+
+            <p id="messageVainqueur"></p>
+
+            <div class="actionsQuitter">
+
+                <button id="btnRejouer"
+                        class="boutonRouge">
+                    REJOUER
+                </button>
+
+                <button id="btnAccueil"
+                        class="boutonGris">
+                    ACCUEIL
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <script src="papa.js"></script>
+
+</body>
+</html>

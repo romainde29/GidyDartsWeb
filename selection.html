@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
+    <title>Gidy Darts - Sélection des joueurs</title>
+    <link rel="stylesheet" href="selection.css">
+</head>
+<body>
+
+    <main id="pageSelection">
+
+        <header class="entete">
+            <button id="btnRetour" aria-label="Retour">
+                <img src="images/exit_game.png" alt="">
+            </button>
+
+            <h1 id="txtTitreJeu">BLACKJACK</h1>
+
+            <div class="espaceEntete"></div>
+        </header>
+
+        <section id="configuration">
+
+            <div id="layoutNombreJoueurs">
+                <h2>NOMBRE DE JOUEURS</h2>
+
+                <div class="compteur">
+                    <button id="btnMoinsJoueur"
+                            class="boutonCompteur">-</button>
+
+                    <span id="txtNombreJoueurs">2</span>
+
+                    <button id="btnPlusJoueur"
+                            class="boutonCompteur">+</button>
+                </div>
+            </div>
+
+            <h2 id="titreNomsJoueurs">
+                NOMS DES JOUEURS
+            </h2>
+
+            <div id="zoneListeJoueurs">
+                <div id="layoutListeJoueurs"></div>
+            </div>
+
+            <div id="layoutEliminations">
+                <h2>JOUEURS ÉLIMINÉS PAR TOUR</h2>
+
+                <div class="compteur">
+                    <button id="btnMoinsElimination"
+                            class="boutonCompteur">-</button>
+
+                    <span id="txtNombreEliminations">1</span>
+
+                    <button id="btnPlusElimination"
+                            class="boutonCompteur">+</button>
+                </div>
+            </div>
+
+            <button id="btnProfils">
+                Profils
+            </button>
+
+            <button id="btnCommencer">
+                COMMENCER LA PARTIE
+            </button>
+
+        </section>
+
+    </main>
+
+    <dialog id="dialogProfils">
+
+        <div class="contenuProfils">
+
+            <h2>PROFILS</h2>
+
+            <input id="nouveauProfil"
+                   type="text"
+                   placeholder="Nom du participant"
+                   autocomplete="off">
+
+            <div id="listeProfils"></div>
+
+            <button id="btnEnregistrerProfil">
+                ENREGISTRER LE PROFIL
+            </button>
+
+            <button id="btnFermerProfils">
+                FERMER
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <dialog id="dialogSuppression">
+
+        <div class="contenuSuppression">
+
+            <p id="messageSuppression"></p>
+
+            <div class="actionsSuppression">
+                <button id="btnAnnulerSuppression">
+                    ANNULER
+                </button>
+
+                <button id="btnConfirmerSuppression">
+                    SUPPRIMER
+                </button>
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <div id="messageToast" role="status" hidden></div>
+
+    <script src="selection.js"></script>
+
+</body>
+</html>

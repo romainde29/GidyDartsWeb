@@ -1,0 +1,455 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #101010;
+    color: #FFFFFF;
+    font-family: Roboto, Arial, sans-serif;
+    color-scheme: dark;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    color: #FFFFFF;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#pageSelection {
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    display: flex;
+    flex-direction: column;
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 48px;
+}
+
+#btnRetour, .espaceEntete {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+}
+
+#btnRetour {
+    padding: 5px;
+    background: transparent;
+}
+
+#btnRetour img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#txtTitreJeu {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    color: #F5C542;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+#configuration {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+#layoutNombreJoueurs, #layoutEliminations {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+#layoutNombreJoueurs {
+    margin-top: 20px;
+}
+
+#layoutEliminations {
+    margin-top: 12px;
+}
+
+.compteur {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boutonCompteur {
+    width: 64px;
+    height: 52px;
+    background: #B51F16;
+    border-radius: 12px;
+    font-size: 24px;
+    padding: 0;
+}
+
+#txtNombreJoueurs, #txtNombreEliminations {
+    width: 90px;
+    color: #F5C542;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#titreNomsJoueurs {
+    color: #F5C542;
+    margin: 16px 0 8px;
+    flex-shrink: 0;
+}
+
+#zoneListeJoueurs {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+#layoutListeJoueurs {
+    display: flex;
+    flex-direction: column;
+}
+
+.ligneJoueur {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.numeroJoueur {
+    flex: 0 0 44px;
+    text-align: center;
+    color: #F5C542;
+    font-size: 18px;
+}
+
+.champJoueur {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.nomJoueur, #nouveauProfil {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: #FFFFFF;
+    border: 0;
+    border-bottom: 1px solid #555555;
+    border-radius: 0;
+    padding: 8px 0;
+    font-size: 17px;
+    outline: none;
+}
+
+.nomJoueur::placeholder {
+    color: #808080;
+    opacity: 1;
+}
+
+.nomJoueur.doublon {
+    color: #FF5555;
+    border-bottom-color: #FF5555;
+}
+
+.suggestionsProfils {
+    position: fixed;
+    z-index: 20;
+    background: #24201D;
+    border-radius: 10px;
+    overflow-y: auto;
+    max-height: 192px;
+    box-shadow: 0 3px 8px #00000066;
+}
+
+.suggestionProfil {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 17px;
+    background: #24201D;
+}
+
+#btnProfils {
+    flex-shrink: 0;
+    width: 100%;
+    height: 44px;
+    margin-top: 2px;
+    padding: 0 8px 0 0;
+    background: transparent;
+    color: #F5C542;
+    text-align: right;
+    font-size: 14px;
+}
+
+#btnCommencer {
+    flex-shrink: 0;
+    width: 100%;
+    height: 60px;
+    margin-top: 4px;
+    background: #B51F16;
+    border-radius: 100px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* Fenêtre de gestion des profils */
+dialog {
+    padding: 0;
+    border: 0;
+    color: #FFFFFF;
+    background: transparent;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#dialogProfils {
+    width: 90%;
+    height: 78vh;
+    height: 78dvh;
+    max-width: none;
+    max-height: none;
+    border-radius: 18px;
+}
+
+.contenuProfils {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 18px;
+    background: #24201D;
+    border-radius: 18px;
+}
+
+.contenuProfils h2 {
+    text-align: center;
+    color: #F5C542;
+    font-size: 21px;
+}
+
+#nouveauProfil {
+    flex-shrink: 0;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+#nouveauProfil::placeholder {
+    color: #CCCCCC;
+}
+
+#listeProfils {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 12px;
+}
+
+.aucunProfil {
+    text-align: center;
+    color: #CCCCCC;
+    padding: 16px 0;
+}
+
+.ligneProfil {
+    display: flex;
+    align-items: center;
+    background: #353535;
+    border-radius: 10px;
+    padding: 4px 6px 4px 10px;
+    margin-bottom: 6px;
+}
+
+.nomProfil {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+}
+
+.btnSupprimerProfil {
+    flex-shrink: 0;
+    height: 42px;
+    padding: 0 8px;
+    background: transparent;
+    color: #F5C542;
+    font-size: 11px;
+}
+
+#btnEnregistrerProfil, #btnFermerProfils {
+    flex-shrink: 0;
+    border-radius: 28px;
+    font-size: 13px;
+}
+
+#btnEnregistrerProfil {
+    height: 48px;
+    margin-top: 12px;
+    background: #B51F16;
+}
+
+#btnFermerProfils {
+    height: 46px;
+    margin-top: 8px;
+    background: #353535;
+}
+
+#dialogSuppression {
+    width: min(90%, 360px);
+    border-radius: 12px;
+    background: #24201D;
+}
+
+.contenuSuppression {
+    padding: 20px;
+}
+
+#messageSuppression {
+    margin: 0 0 20px;
+}
+
+.actionsSuppression {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.actionsSuppression button {
+    background: transparent;
+    color: #F5C542;
+    padding: 10px 4px;
+}
+
+#messageToast {
+    position: fixed;
+    z-index: 100;
+    bottom: calc(32px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    width: max-content;
+    padding: 12px 20px;
+    border-radius: 24px;
+    background: #353535;
+    color: #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Mode paysage */
+@media (orientation: landscape) {
+    #pageSelection {
+        padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    }
+
+    #txtTitreJeu {
+        font-size: 24px;
+    }
+
+    #configuration {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto minmax(0, 1fr) 44px;
+        column-gap: 24px;
+        padding-top: 8px;
+        align-items: start;
+    }
+
+    #layoutNombreJoueurs {
+        grid-column: 1;
+        grid-row: 1;
+        margin-top: 0;
+    }
+
+    #layoutNombreJoueurs h2 {
+        font-size: 16px;
+    }
+
+    #layoutEliminations {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 12px;
+    }
+
+    #layoutEliminations h2 {
+        font-size: 15px;
+    }
+
+    .boutonCompteur {
+        width: 60px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    #txtNombreJoueurs, #txtNombreEliminations {
+        width: 70px;
+        font-size: 26px;
+    }
+
+    #btnCommencer {
+        grid-column: 1;
+        grid-row: 3;
+        height: 54px;
+        margin-top: 12px;
+        font-size: 16px;
+    }
+
+    #titreNomsJoueurs {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        margin: 0 0 8px;
+        text-align: center;
+    }
+
+    #zoneListeJoueurs {
+        grid-column: 2;
+        grid-row: 1 / 5;
+        align-self: stretch;
+        margin-top: 30px;
+        background: #24201D;
+        border-radius: 14px;
+        padding: 8px;
+    }
+
+    #btnProfils {
+        grid-column: 2;
+        grid-row: 5;
+        margin-top: 0;
+    }
+}

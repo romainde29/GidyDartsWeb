@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
+    <title>Gidy Darts - Les 3 tontons</title>
+
+    <link rel="stylesheet" href="blackjack.css">
+
+    <style>
+        #btnValider {
+            display: none;
+        }
+
+        .attenteScores {
+            padding: 6px 4px;
+        }
+
+        .scoreRisque {
+            padding: 7px 12px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <main id="pageBlackjack">
+
+        <header class="entete">
+
+            <button id="btnRetourJeu"
+                    aria-label="Quitter la partie">
+                <img src="images/exit_game.png" alt="">
+            </button>
+
+            <h1>LES 3 TONTONS</h1>
+
+            <span id="txtTour">Tour 1</span>
+
+        </header>
+
+        <div id="contenuJeu">
+
+            <section id="partieScores">
+
+                <h2 id="titreScores">
+                    SCORES DES JOUEURS
+                </h2>
+
+                <div id="zoneScoresJoueurs">
+                    <div id="layoutScoresJoueurs"></div>
+                </div>
+
+                <h2 id="titreScoresRisque">
+                    SCORES À RISQUE
+                </h2>
+
+                <div id="zoneScoresElimines">
+                    <div id="layoutScoresElimines">
+                        <span class="attenteScores">
+                            En attente des passages termines
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="partieSaisie">
+
+                <div id="panneauJoueurActuel">
+
+                    <div id="txtJoueurActuel">
+                        SÉLECTIONNEZ UN JOUEUR
+                    </div>
+
+                    <div id="txtScoreActuel">
+                        — pts
+                    </div>
+
+                    <div id="txtFlechettes">
+                        Touchez le nom d'un joueur
+                    </div>
+
+                </div>
+
+                <div id="multiplicateurs">
+
+                    <button id="btnSimple"
+                            class="boutonMultiplicateur actif"
+                            disabled>
+                        SIMPLE
+                    </button>
+
+                    <button id="btnDouble"
+                            class="boutonMultiplicateur"
+                            disabled>
+                        DOUBLE
+                    </button>
+
+                    <button id="btnTriple"
+                            class="boutonMultiplicateur"
+                            disabled>
+                        TRIPLE
+                    </button>
+
+                </div>
+
+                <div id="gridScores"></div>
+
+                <div id="actionsJeu">
+
+                    <button id="btnAnnuler" disabled>
+                        ANNULER
+                    </button>
+
+                    <button id="btnValider" disabled>
+                        VALIDER
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Confirmation de sortie -->
+
+    <dialog id="dialogQuitter" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2>QUITTER LA PARTIE ?</h2>
+
+            <p class="messageQuitter">
+                La partie en cours sera perdue.
+            </p>
+
+            <div class="actionsQuitter">
+
+                <button id="btnRester"
+                        class="boutonGris">
+                    RESTER
+                </button>
+
+                <button id="btnQuitter"
+                        class="boutonRouge">
+                    QUITTER
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- Départage -->
+
+    <dialog id="dialogDepartage" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2 id="titreDepartage">
+                DÉPARTAGE
+            </h2>
+
+            <p id="messageDepartage"></p>
+
+            <button id="btnCommencerDepartage"
+                    class="boutonRouge">
+                COMMENCER
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- Fin du tour -->
+
+    <dialog id="dialogFinTour" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2 id="titreFinTour">
+                FIN DU TOUR 1
+            </h2>
+
+            <p id="sousTitreElimination">
+                JOUEUR ÉLIMINÉ
+            </p>
+
+            <div id="listeJoueursElimines"></div>
+
+            <button id="btnTourSuivant"
+                    class="boutonRouge">
+                TOUR SUIVANT
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- Résultat final -->
+
+    <dialog id="dialogVainqueur" class="dialogJeu">
+
+        <div class="contenuDialogue">
+
+            <h2>VAINQUEUR DES 3 TONTONS</h2>
+
+            <p id="txtTourFinal">
+                FIN DU TOUR 1
+            </p>
+
+            <div id="txtNomVainqueur"></div>
+
+            <button id="btnRejouer"
+                    class="boutonRouge">
+                REJOUER
+            </button>
+
+            <button id="btnAccueil"
+                    class="boutonGris">
+                ACCUEIL
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <script src="tontons.js"></script>
+
+</body>
+</html>

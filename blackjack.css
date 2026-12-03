@@ -1,0 +1,104 @@
+:root {
+    --fond: #101010;
+    --or: #F5C542;
+    --rouge: #B51F16;
+    --gris: #353535;
+    --panneau: #24201D;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: var(--fond); color: white; font-family: Roboto, Arial, sans-serif; }
+body { overscroll-behavior: none; }
+button { font-family: inherit; color: white; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+h1, h2, p { margin: 0; }
+#pageBlackjack {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    overflow: auto;
+}
+.entete { display: flex; align-items: center; flex-shrink: 0; }
+#btnRetourJeu { width: 48px; height: 48px; padding: 5px; background: transparent; flex-shrink: 0; }
+#btnRetourJeu img { width: 100%; height: 100%; object-fit: contain; }
+.entete h1 { flex: 1; text-align: center; font-size: 24px; color: var(--or); }
+#txtTour { width: 75px; text-align: center; font-size: 16px; flex-shrink: 0; }
+#contenuJeu { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+#partieScores { display: flex; flex-direction: column; flex: 1; min-height: 75px; min-width: 0; }
+#titreScores { color: var(--or); font-size: 15px; margin: 8px 0 6px; }
+#zoneScoresJoueurs { flex: 1; min-height: 0; overflow-y: auto; background: var(--panneau); border-radius: 14px; }
+#layoutScoresJoueurs { padding: 8px; }
+.ligneJoueur { display: flex; align-items: center; width: 100%; padding: 9px 12px; margin-bottom: 5px; background: var(--panneau); border-radius: 10px; text-align: left; color: white; }
+.ligneJoueur.actif { background: var(--rouge); }
+.ligneJoueur.joue { background: var(--gris); color: #CCCCCC; }
+.nomJoueur { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 16px; }
+.scoreJoueur { flex-shrink: 0; font-size: 15px; text-align: right; }
+.ligneJoueur.protege .nomJoueur { color: var(--or); }
+#titreScoresRisque { color: var(--or); font-size: 13px; margin-top: 6px; }
+#zoneScoresElimines { overflow-x: auto; scrollbar-width: none; margin-top: 4px; flex-shrink: 0; }
+#zoneScoresElimines::-webkit-scrollbar { display: none; }
+#layoutScoresElimines { display: flex; align-items: center; width: max-content; }
+.attenteScores { font-size: 12px; color: #CCCCCC; }
+.scoreRisque { background: var(--gris); border-radius: 8px; padding: 6px 12px; margin: 0 6px 4px 0; font-size: 14px; font-weight: bold; text-align: center; }
+.scoreRisque.out { color: #FF6E6E; }
+#partieSaisie { display: flex; flex-direction: column; flex-shrink: 0; min-width: 0; }
+#panneauJoueurActuel { margin-top: 8px; background: var(--rouge); border-radius: 12px; padding: 8px; text-align: center; }
+#txtJoueurActuel { font-size: 16px; font-weight: bold; }
+#txtScoreActuel { font-size: 28px; font-weight: bold; }
+#txtFlechettes { font-size: 13px; }
+#multiplicateurs { display: flex; margin-top: 8px; flex-shrink: 0; }
+.boutonMultiplicateur { flex: 1; min-width: 0; height: 46px; background: var(--gris); border-radius: 12px; font-size: 12px; font-weight: 500; }
+.boutonMultiplicateur.actif { background: var(--rouge); }
+#gridScores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
+#gridScores button { height: 48px; margin: 2px; min-width: 0; background: var(--gris); border-radius: 10px; font-size: 16px; font-weight: 500; }
+#actionsJeu { display: flex; margin-top: 8px; flex-shrink: 0; }
+#actionsJeu button { flex: 1; min-width: 0; height: 52px; border-radius: 100px; font-size: 15px; font-weight: bold; }
+#btnAnnuler, .boutonGris { background: var(--gris); }
+#btnValider, .boutonRouge { background: var(--rouge); }
+.dialogJeu { border: 0; padding: 0; background: transparent; color: white; width: 88%; max-width: none; max-height: 90dvh; overflow: auto; margin: auto; }
+.dialogJeu::backdrop { background: rgba(0, 0, 0, 0.6); }
+.contenuDialogue { background: var(--panneau); border-radius: 20px; padding: 22px 22px 20px; text-align: center; }
+.contenuDialogue h2 { color: var(--or); font-size: 20px; font-weight: bold; }
+.contenuDialogue button { width: 100%; height: 48px; border-radius: 100px; font-size: 14px; font-weight: bold; padding: 0 8px; }
+#dialogQuitter .contenuDialogue { padding-bottom: 18px; }
+.messageQuitter { font-size: 15px; padding: 14px 0 20px; }
+.actionsQuitter { display: flex; gap: 12px; }
+.actionsQuitter button { flex: 1; height: 50px; }
+#messageDepartage { font-size: 16px; padding: 16px 0 22px; }
+#dialogFinTour .contenuDialogue { padding: 20px 22px 18px; }
+#sousTitreElimination { font-size: 14px; padding: 14px 0 10px; }
+#listeJoueursElimines { max-height: 35dvh; overflow-y: auto; margin-bottom: 14px; }
+#listeJoueursElimines > * { background: var(--gris); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; font-size: 16px; }
+#txtTourFinal { font-size: 13px; padding: 10px 0 14px; }
+#txtNomVainqueur { font-size: 24px; font-weight: bold; color: var(--or); background: var(--gris); border-radius: 12px; padding: 15px 10px; margin-bottom: 20px; overflow-wrap: anywhere; }
+#btnRejouer { margin-bottom: 10px; }
+
+/* Mode paysage : mêmes proportions que le layout Android. */
+@media (orientation: landscape) {
+    #pageBlackjack { padding: calc(4px + env(safe-area-inset-top)) calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left)); }
+    .entete { height: 28px; }
+    #btnRetourJeu { width: 28px; height: 28px; padding: 2px; }
+    .entete h1 { font-size: 16px; }
+    #txtTour { width: 70px; font-size: 12px; }
+    #contenuJeu { flex-direction: row; padding-top: 2px; gap: 6px; }
+    #partieScores { flex: 1 1 0; min-height: 0; }
+    #partieSaisie { flex: 1.3 1 0; min-height: 0; }
+    #titreScores, #titreScoresRisque { height: 18px; display: flex; align-items: center; flex-shrink: 0; font-size: 11px; margin: 0; }
+    #titreScoresRisque { margin-top: 3px; }
+    #layoutScoresJoueurs { padding: 4px; }
+    #zoneScoresElimines { margin-top: 0; }
+    #panneauJoueurActuel { margin-top: 0; padding: 3px 4px; }
+    #txtJoueurActuel { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #txtScoreActuel { font-size: 20px; }
+    #txtFlechettes { font-size: 10px; white-space: nowrap; }
+    #multiplicateurs { margin-top: 2px; }
+    .boutonMultiplicateur { height: 28px; font-size: 10px; }
+    #gridScores { flex: 1; min-height: 0; grid-template-rows: repeat(5, minmax(0, 1fr)); margin-top: 2px; }
+    #gridScores button { height: auto; min-height: 0; margin: 1px; font-size: 11px; }
+    #actionsJeu { margin-top: 2px; }
+    #actionsJeu button { height: 32px; font-size: 11px; }
+    .dialogJeu { width: 68%; max-width: 420px; }
+    #dialogQuitter { width: 88%; max-width: none; }
+}

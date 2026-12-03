@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #101010;
+    color: #FFFFFF;
+    font-family: Roboto, Arial, sans-serif;
+}
+
+.home-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px;
+    padding-top: calc(24px + env(safe-area-inset-top, 0px));
+    padding-right: calc(24px + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(24px + env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-header {
+    width: 100%;
+    margin-bottom: 55px;
+    text-align: center;
+}
+
+.home-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #F5C542;
+    line-height: normal;
+}
+
+.game-menu, .game-menu-content {
+    width: 100%;
+}
+
+.game-menu-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.game-button {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 64px;
+    flex-shrink: 0;
+    margin-bottom: 18px;
+    border: 0;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: normal;
+    color: #FFFFFF;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.blackjack {
+    background: #B51F16;
+}
+
+.tontons {
+    background: #353535;
+    color: #F5C542;
+}
+
+.daronnes {
+    background: #353535;
+    border: 2px solid #B51F16;
+    border-radius: 40px;
+}
+
+.papa {
+    background: #353535;
+    border: 2px solid #F5C542;
+    font-size: 20px;
+}
+
+@media (orientation: landscape) {
+    .home-container {
+        height: 100vh;
+        height: 100dvh;
+        flex-direction: row;
+        overflow: hidden;
+    }
+
+    .home-header {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+        margin-bottom: 0;
+        padding-right: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .game-menu {
+        flex: 1 1 0;
+        min-width: 0;
+        height: auto;
+        align-self: stretch;
+        padding-left: 16px;
+        overflow-y: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        align-content: safe center;
+    }
+
+    .game-menu-content {
+        min-height: 200px;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .game-button {
+        height: 56px;
+        margin-bottom: 12px;
+        font-size: 20px;
+    }
+
+    .papa {
+        font-size: 18px;
+    }
+}
